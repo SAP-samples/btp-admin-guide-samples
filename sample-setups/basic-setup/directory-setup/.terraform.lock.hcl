@@ -6,6 +6,7 @@ provider "registry.terraform.io/sap/btp" {
   constraints = ">= 1.28.0, ~> 1.28.0"
   hashes = [
     "h1:L5areEJmlYthhmNr9Who7Zyg8Yg26Ps+rvMNcKQ0Mb8=",
+    "h1:Y3/rhnsAw08srMHCDyLyqnm++F2QGL85K3pk/YK8X2U=",
     "zh:01f7ba79947402c27d09959d544e3df90b1805ce39058caba35d2c7a02d33785",
     "zh:0e491c9f48aadc45353d4135bb6942a514b50348056a8b8e085bbfd3d7def6d6",
     "zh:3333964d1f90bb1ebbebdb5c8588f609f9bc3e297741305fa8a0d3c647d1fbb1",

@@ -1,21 +1,21 @@
 {
 	"name": "Terraform Admin Guide Samples - Default",
-	"image": "mcr.microsoft.com/devcontainers/base:debian",
-	// Features to add to the dev container. More info: https://containers.dev/features.
+	"image": "mcr.microsoft.com/devcontainers/base:debian@sha256:41ff7ce12ec45f2704f27a6e091831186ad922ec8112e6339425bfefdf5a70f9",
 	"features": {
-		"ghcr.io/devcontainers/features/terraform:1": {},
-		"ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/robbert229/devcontainer-features/opentofu:1": {
-			"version": "1.9.0"
+		"ghcr.io/devcontainers/features/terraform@sha256:d3ad7af7b4b05df18e065a664f2412f6745d6c0692344f4ec27c46982c9effa9": {
+			"version": "1.17.3",
+			"tflint": "none",
+			"terragrunt": "none"
+		},
+		"ghcr.io/devcontainers/features/github-cli@sha256:bd7ab48a832228f633239277552c30b353867fef2e5b037e064b4e64f0b843f2": {
+			"version": "2.106.1"
 		}
 	},
 	"customizations": {
 		"vscode": {
 			"settings": {},
 			"extensions": [
-				"HashiCorp.terraform",
-				"Github.copilot",
-        "gamunu.opentofu"
+				"HashiCorp.terraform"
 			]
 		},
 		"codespaces": {}
@@ -23,7 +23,5 @@
 	"hostRequirements": {
 		"memory": "4gb"
 	},
-	// If you want to use SSO please install xdg-utils in the container
-	//"postCreateCommand": "bash ./.devcontainer/scripts/install-xdg.sh",
 	"remoteUser": "vscode"
 }

@@ -47,7 +47,9 @@ The setup is configured in the corresponding module [`sap-btp-environment/cloudf
 
 The setup of a Kyma runtime is optional. The caller can decide if a Kyma runtime is required or not, for example, when setting up a shared subaccount. The Boolean variable is `provision_kyma_environment` in the [variables.tf](./variables.tf) file.
 
-If the Kyma runtime is requested, the users that should be assigned as administrators must be entered in the variable `kyma_administrators` in the [variables.tf](./variables.tf) file. This condition is validated.
+If the Kyma runtime is requested, provide at least one approved identity-provider username in `kyma_administrators` in [variables.tf](./variables.tf). Omitted or `null` values are treated as an empty list, which is accepted only when Kyma provisioning is disabled. The Kyma module rejects null, empty, whitespace-containing, or control-character-containing usernames.
+
+Every listed identity receives cluster-administrator privileges. These input checks do not verify that an account exists or is approved. In delegated `.tfvars` workflows, the platform team must control this list through protected configuration or an independently enforced policy; do not let project teams choose administrators for an apply performed with privileged credentials. See the module's [administrator guidance](../../modules/sap-btp-environment/kyma/README.md#cluster-administrators).
 
 The setup is configured in the corresponding module [`sap-btp-environment/kyma`](../../modules/sap-btp-environment/kyma/README.md).
 

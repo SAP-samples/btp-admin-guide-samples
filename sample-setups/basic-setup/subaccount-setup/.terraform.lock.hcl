@@ -2,9 +2,11 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.terraform.io/hashicorp/null" {
-  version = "3.3.2"
+  version     = "3.3.2"
+  constraints = ">= 3.0.0"
   hashes = [
     "h1:/Wbz7DHFO92KAqyDBMxGA8nwOJYECM8iLGhR7+wVWhQ=",
+    "h1:IQ1qrkht1sC1nibUR+AJ3ulryyhVDHfCHZhoJi0sg2Y=",
     "zh:10ec43b8b7b18d5639238c7fb9e111f6a4b038523dd66c7a426bf27b25fa4c08",
     "zh:60beb9cc2ad5b871c710860cee75b42850cc6acd43db0d77cb5e00fda7288b55",
     "zh:62538582d0a4a2f10ad8a8d9a6c3cd3f05af6c6d91c6641ffc78d4f0e8e69b27",
@@ -22,9 +24,11 @@ provider "registry.terraform.io/hashicorp/null" {
 }
 
 provider "registry.terraform.io/hashicorp/random" {
-  version = "3.9.1"
+  version     = "3.9.1"
+  constraints = ">= 3.0.0"
   hashes = [
     "h1:PlW+UZ4EElQF3NQwf41KQwavFujab3Czc51zu9dyVM8=",
+    "h1:g40qr7yDmIpaur4SsK5BcOda3HSo1RJ6zHVMqN4EJ+0=",
     "zh:05f4734c1f0be840b711b3eff259ebc5fca436784c728955b1678078466f48d7",
     "zh:0b91bf19371d012434eba1deeb6aab77158def9b39601dcbd94450b3974a2a26",
     "zh:0ee6eacd47ec00183d55d726a4b6c4ce951a199f944bf22f1aa58392ebdfa7a2",
@@ -46,6 +50,7 @@ provider "registry.terraform.io/sap/btp" {
   constraints = ">= 1.28.0, ~> 1.28.0"
   hashes = [
     "h1:L5areEJmlYthhmNr9Who7Zyg8Yg26Ps+rvMNcKQ0Mb8=",
+    "h1:Y3/rhnsAw08srMHCDyLyqnm++F2QGL85K3pk/YK8X2U=",
     "zh:01f7ba79947402c27d09959d544e3df90b1805ce39058caba35d2c7a02d33785",
     "zh:0e491c9f48aadc45353d4135bb6942a514b50348056a8b8e085bbfd3d7def6d6",
     "zh:3333964d1f90bb1ebbebdb5c8588f609f9bc3e297741305fa8a0d3c647d1fbb1",

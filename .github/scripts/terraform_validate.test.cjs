@@ -82,6 +82,29 @@ test('deduplicates directories and recognizes JSON configuration and lockfile-on
   assert.equal(f.calls.length, 2);
 });
 
+test('enforces existing lockfiles and skips validation when locked initialization fails', async (t) => {
+  const f = await fixture(t, [
+    { filename: 'root/.terraform.lock.hcl' },
+    { filename: 'module/main.tf' },
+  ]);
+  for (const filename of ['root/main.tf', 'root/.terraform.lock.hcl', 'module/main.tf']) await f.write(filename);
+  const original = f.dependencies.exec.exec;
+  f.dependencies.exec.exec = async (...args) => {
+    await original(...args);
+    return args[1].includes('-lockfile=readonly') ? 1 : 0;
+  };
+  await validate(f.dependencies);
+  const rootCalls = f.calls.filter((call) => call.args[0] === `-chdir=${path.join(f.workspace, 'root')}`);
+  assert.deepEqual(rootCalls.map((call) => call.args.slice(1)), [
+    ['init', '-backend=false', '-input=false', '-lockfile=readonly'],
+  ]);
+  const moduleCalls = f.calls.filter((call) => call.args[0] === `-chdir=${path.join(f.workspace, 'module')}`);
+  assert.deepEqual(moduleCalls.map((call) => call.args.slice(1)), [
+    ['init', '-backend=false', '-input=false'], ['validate'],
+  ]);
+  assert.equal(f.failures.length, 1);
+});
+
 test('renames check both directories and deletions check remaining configuration', async (t) => {
   const f = await fixture(t, [
     { filename: 'new/main.tf', previous_filename: 'old/main.tf' },
