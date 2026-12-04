@@ -1,3 +1,4 @@
+allowlist
 API
 api
 autocompletion
@@ -8,6 +9,7 @@ breakpoint
 BTP
 btp
 carte
+checksums
 CLA
 CLI
 CLIs
@@ -47,6 +49,7 @@ kubeconfig
 kymaruntime
 Kyma
 kyma
+lockfile
 macOS
 md
 namings
@@ -66,6 +69,7 @@ powershell
 README
 readme
 reusable
+runnable
 runtime
 spf
 SSO
@@ -99,6 +103,7 @@ url
 uuid
 UUID
 VS
+whitespace
 workspace
 workspaces
 YAML
