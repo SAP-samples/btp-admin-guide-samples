@@ -23,9 +23,23 @@ variable "plan_name" {
 }
 
 variable "kyma_administrators" {
-  description = "Users to be assigned as administrators."
+  description = "Approved identity-provider usernames to be assigned as cluster administrators. Provide at least one username without whitespace or control characters."
   type        = list(string)
   default     = []
+  nullable    = false
+
+  validation {
+    condition     = length(var.kyma_administrators) > 0
+    error_message = "Provide at least one approved Kyma cluster administrator."
+  }
+
+  validation {
+    condition = alltrue([
+      for administrator in var.kyma_administrators :
+      can(regex("^[^\\s\\p{Z}\\p{Cc}]+$", administrator))
+    ])
+    error_message = "Kyma administrator usernames must be non-null, non-empty strings without whitespace or control characters."
+  }
 }
 
 variable "oidc" {

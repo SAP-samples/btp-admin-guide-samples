@@ -84,9 +84,10 @@ variable "provision_kyma_environment" {
 }
 
 variable "kyma_administrators" {
-  description = "Users to be assigned as administrators for the Kyma environment."
+  description = "Approved identity-provider usernames to be assigned as cluster administrators for the Kyma environment."
   type        = list(string)
-  default     = null
+  default     = []
+  nullable    = false
 
   validation {
     condition     = var.provision_kyma_environment ? length(var.kyma_administrators) > 0 : true
