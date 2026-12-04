@@ -63,7 +63,7 @@ locals {
 module "sap_btp_entitlements" {
 
   source  = "aydin-ozcan/sap-btp-entitlements/btp"
-  version = "~> 1.0.1"
+  version = "1.0.1"
 
   subaccount   = btp_subaccount.self.id
   entitlements = local.finalized_entitlements
