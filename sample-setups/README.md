@@ -29,6 +29,23 @@ The folder `basic-setup/directory-setup` contains the setup of directories as a 
 
 The folder `basic-setup/subaccount-setup` contains the setup of subaccounts. For details, see the [README.md](./basic-setup/subaccount-setup/README.md) file.
 
+## Provider Dependency Integrity
+
+The runnable configurations in `basic-setup/directory-setup` and `basic-setup/subaccount-setup` include committed `.terraform.lock.hcl` files. Keep these files when copying a sample: they select exact provider versions and record package checksums for all providers used by the configuration, including those required by child modules. Normal initialization reuses these selections; version constraints alone do not provide checksum protection.
+
+Run the following in the chosen sample directory to reject missing or incompatible provider selections and verify downloads against the recorded checksums:
+
+```bash
+terraform init -lockfile=readonly
+terraform validate
+```
+
+For an intentional provider update, run `terraform init -upgrade` without BTP credentials, review the selected versions and checksum changes, validate the configuration, and commit the updated lockfile with any constraint changes. Do not delete the lockfile to resolve checksum errors; investigate the package source instead. Initialization downloads providers; commands such as `validate`, `plan`, and `apply` execute provider code. Supply BTP credentials only when needed, with the permissions required for the operation.
+
+Reusable modules declare provider sources and minimum compatible versions. Terraform uses the calling root configuration's lockfile, so consumers using these modules in another configuration must generate, review, and commit their own root lockfile.
+
+Provider locks do not lock remote module contents or establish that a newly selected provider is safe. Review community modules and dependency updates before using them with privileged credentials.
+
 ## Modules
 
 We want to keep our Terraform configuration as simple and concise as possible. To achieve this we encapsulate reusable parts of the setup in [modules](https://developer.hashicorp.com/terraform/language/modules). This allows us to reuse the modules in different setups and to keep the configuration DRY (*Don't repeat yourself*). A benefit of this approach is that we can centrally manage governance topics like naming conventions and labeling strategies for all setups.

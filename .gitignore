@@ -47,4 +47,4 @@ terraform.rc
 
 playground/**
 
-terraform.lock.hcl
+# Commit .terraform.lock.hcl in runnable sample roots for provider integrity.
