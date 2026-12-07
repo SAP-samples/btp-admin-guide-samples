@@ -5,6 +5,7 @@ autocompletion
 APIs
 backend
 Backend
+backend's
 breakpoint
 BTP
 btp
@@ -38,6 +39,7 @@ https
 HCL
 HashiCorp
 IdP
+IdP's
 json
 JSON
 js
@@ -59,9 +61,11 @@ OAuth
 OpenID
 oidc
 OIDC
+onboarding
 OpenSSF
 OpenTofu
 PEM
+plaintext
 Pre
 pre
 PowerShell
@@ -69,6 +73,7 @@ powershell
 README
 readme
 reusable
+reviewable
 runnable
 runtime
 spf

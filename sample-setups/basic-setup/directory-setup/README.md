@@ -8,12 +8,16 @@
 
 ## Directory Setup
 
+Before running this sample, read [State Storage and Team Use](../../README.md#state-storage-and-team-use). Terraform uses local state by default; configure a protected remote backend before shared or production use.
+
 To create the directories, we use a map of objects that define the business data relevant for a directory, such as the following:
 
 - business_unit (`string`): The business unit that owns the directory, such as HR, IT, or Sales
 - costcenter (`string`): The cost center of the business unit
 - directory_contacts (`list(string)`): The list of email addresses representing the directory contacts
 - region (`string`): The geographical region of the directory, for example, EMEA
+
+For contact visibility, updates, removal, and retention, see [Operational Contact Labels](../../README.md#operational-contact-labels).
 
 This is input data is reflected by the variables defined in the [variables.tf](./variables.tf) file.
 

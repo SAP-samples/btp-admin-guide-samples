@@ -43,7 +43,7 @@ resource "btp_subaccount_trust_configuration" "custom_idp" {
   identity_provider        = var.custom_indentity_provider
   name                     = "default-corp-custom-idp"
   description              = "Default Custom IdP of Corporate"
-  auto_create_shadow_users = true
+  auto_create_shadow_users = var.auto_create_shadow_users
   available_for_user_logon = true
 }
 

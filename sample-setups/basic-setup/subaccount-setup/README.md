@@ -11,6 +11,8 @@ To keep the Terraform state files clearly separated, the setup is done per subac
 
 ## Subaccount Setup
 
+Before running this sample, read [State Storage and Team Use](../../README.md#state-storage-and-team-use). Terraform uses local state by default; configure a protected remote backend before shared or production use.
+
 The setup of the subaccount comprises the following steps:
 
 1. The setup of a subaccount following the naming conventions and labeling strategy of your company.
@@ -22,9 +24,34 @@ The setup of the subaccount comprises the following steps:
 
 The naming conventions and labels are centralized in the module [sap-btp-naming-conventions-subaccount](../../modules/sap-btp-naming-conventions-subaccount/README.md). The input variables (see [variables.tf](./variables.tf)) define the names and labels.
 
+For contact visibility, updates, removal, and retention, see [Operational Contact Labels](../../README.md#operational-contact-labels).
+
 ### Validations for Geographies and SAP BTP Regions
 
 You can include the geographical region in your naming conventions. To ensure that this region fits to the subaccount region, the [variables.tf](./variables.tf) file validates if the region of the subaccount is part of the geographical region. The geographical regions are defined as local variables in the [main.tf](main.tf) file.
+
+### Custom Identity Provider Trust
+
+This sample establishes trust with the Identity Authentication tenant specified by `custom_indentity_provider` for every stage, including `Prod`. The existing variable spelling is retained for compatibility. The platform team must approve the tenant and control this value through protected configuration or an independently enforced policy when project teams supply other inputs to a privileged Terraform apply.
+
+Set the required Boolean input `auto_create_shadow_users` explicitly:
+
+- `false`: Users must already have a shadow user before they can log in through this trust. Arrange shadow-user provisioning before onboarding users.
+- `true`: Shadow users can be created on login, subject to the IdP's authentication and access policies. Choose this only when automatic onboarding is intended.
+
+For example, to require pre-provisioned shadow users:
+
+```hcl
+auto_create_shadow_users = false
+```
+
+Existing callers must supply this new input. Setting it to `true` preserves the previous behavior; setting it to `false` prevents automatic creation of new shadow users and does not remove existing users or their role assignments.
+
+The sample keeps `available_for_user_logon = true` so users can select the corporate IdP during login. Setting this attribute to `false` only hides that login option; applications can still select the trust using its origin key. It is not a switch to disable authentication through the trust.
+
+Shadow-user creation enables authentication, not authorization: it does not itself grant application roles or administrative privileges. Review IdP access policies and role assignments separately before using the sample in production.
+
+The tenant input rejects null, empty values, whitespace, and control characters. These checks catch input mistakes; they do not verify tenant ownership or organizational approval. The SAP BTP API validates the tenant when establishing trust. See the [trust resource documentation](https://registry.terraform.io/providers/SAP/btp/latest/docs/resources/subaccount_trust_configuration) for the provider's behavior.
 
 ### Setup of Entitlements
 

@@ -2,6 +2,8 @@
 
 This module encapsulates the naming conventions for SAP BTP directories and the labels that can be attached to some resources on SAP BTP.
 
+For contact visibility, updates, removal, and retention, see [Operational Contact Labels](../../README.md#operational-contact-labels).
+
 ## Requirements
 
 | Name | Version |
