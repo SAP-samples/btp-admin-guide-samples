@@ -8,6 +8,8 @@
 
 ## Directory Setup
 
+Before running this sample, read [State Storage and Team Use](../../README.md#state-storage-and-team-use). Terraform uses local state by default; configure a protected remote backend before shared or production use.
+
 To create the directories, we use a map of objects that define the business data relevant for a directory, such as the following:
 
 - business_unit (`string`): The business unit that owns the directory, such as HR, IT, or Sales

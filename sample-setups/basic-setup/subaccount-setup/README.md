@@ -11,6 +11,8 @@ To keep the Terraform state files clearly separated, the setup is done per subac
 
 ## Subaccount Setup
 
+Before running this sample, read [State Storage and Team Use](../../README.md#state-storage-and-team-use). Terraform uses local state by default; configure a protected remote backend before shared or production use.
+
 The setup of the subaccount comprises the following steps:
 
 1. The setup of a subaccount following the naming conventions and labeling strategy of your company.

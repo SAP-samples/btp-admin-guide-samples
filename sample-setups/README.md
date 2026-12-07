@@ -29,6 +29,24 @@ The folder `basic-setup/directory-setup` contains the setup of directories as a 
 
 The folder `basic-setup/subaccount-setup` contains the setup of subaccounts. For details, see the [README.md](./basic-setup/subaccount-setup/README.md) file.
 
+## State Storage and Team Use
+
+The runnable samples do not select a backend, so Terraform uses its local backend by default. Backend selection and provisioning belong to the consuming organization and are configured in the root configuration, not in reusable modules.
+
+Local Terraform state is a plaintext file. These samples can store account identifiers, contact-email labels, and environment URLs in state. Treat state, saved plans, and backups as sensitive data. `.gitignore` prevents ordinary accidental commits; it provides no encryption or access control. Marking a value `sensitive` redacts its display but does not encrypt or remove it from state.
+
+The [local backend](https://developer.hashicorp.com/terraform/language/backend/local) locks the state file using operating-system APIs and creates local backups. This does not coordinate separate state copies on different machines or provide a managed recovery policy. For local evaluation, use an access-restricted working directory on an encrypted device and protect backups as well.
+
+Before shared or production use:
+
+- Configure an organization-approved remote backend with encryption at rest and in transit, restricted read/write access, supported and enabled state locking, and versioning or recoverable backups. Remote storage alone does not guarantee these controls; follow the selected backend's documentation.
+- Give the directory setup and each subaccount/stage their own state key or workspace. All operators and CI jobs managing the same resources must use the same backend and state location. Keep locking enabled.
+- Restrict state writes to trusted operators and automation. State influences planning and is not an authorization boundary; protect BTP credentials separately and review plans before applying.
+
+Configure the backend before the first apply and run `terraform init`. If local state already exists, stop concurrent runs, make a protected backup, add the backend configuration, and run `terraform init -migrate-state`. Verify the migrated state and review the next plan before resuming operations. Handle remaining local state, plans, and backups according to your organization's retention policy.
+
+See [backend configuration](https://developer.hashicorp.com/terraform/language/backend), [state locking](https://developer.hashicorp.com/terraform/language/state/locking), and [sensitive data in state](https://developer.hashicorp.com/terraform/language/state/sensitive-data).
+
 ## Provider Dependency Integrity
 
 The runnable configurations in `basic-setup/directory-setup` and `basic-setup/subaccount-setup` include committed `.terraform.lock.hcl` files. Keep these files when copying a sample: they select exact provider versions and record package checksums for all providers used by the configuration, including those required by child modules. Normal initialization reuses these selections; version constraints alone do not provide checksum protection.
