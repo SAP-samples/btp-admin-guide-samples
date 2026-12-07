@@ -62,7 +62,19 @@ variable "parent_id" {
 
 variable "custom_indentity_provider" {
   type        = string
-  description = "Custom IdP to be used for subaccount"
+  description = "Platform-team-approved Identity Authentication tenant to trust for application authentication in the subaccount."
+  nullable    = false
+
+  validation {
+    condition     = can(regex("^[^\\s\\p{Z}\\p{Cc}]+$", var.custom_indentity_provider))
+    error_message = "Provide a non-empty Identity Authentication tenant name without whitespace or control characters."
+  }
+}
+
+variable "auto_create_shadow_users" {
+  type        = bool
+  description = "Explicitly choose whether to create shadow users on login through the custom IdP. If false, users must already have a shadow user. This does not grant application roles."
+  nullable    = false
 }
 
 variable "additional_entitlements" {
