@@ -38,6 +38,7 @@ https
 HCL
 HashiCorp
 IdP
+IdP's
 json
 JSON
 js
@@ -59,6 +60,7 @@ OAuth
 OpenID
 oidc
 OIDC
+onboarding
 OpenSSF
 OpenTofu
 PEM
