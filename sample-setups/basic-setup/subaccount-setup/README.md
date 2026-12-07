@@ -24,6 +24,8 @@ The setup of the subaccount comprises the following steps:
 
 The naming conventions and labels are centralized in the module [sap-btp-naming-conventions-subaccount](../../modules/sap-btp-naming-conventions-subaccount/README.md). The input variables (see [variables.tf](./variables.tf)) define the names and labels.
 
+For contact visibility, updates, removal, and retention, see [Operational Contact Labels](../../README.md#operational-contact-labels).
+
 ### Validations for Geographies and SAP BTP Regions
 
 You can include the geographical region in your naming conventions. To ensure that this region fits to the subaccount region, the [variables.tf](./variables.tf) file validates if the region of the subaccount is part of the geographical region. The geographical regions are defined as local variables in the [main.tf](main.tf) file.

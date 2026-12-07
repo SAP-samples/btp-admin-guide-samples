@@ -47,6 +47,15 @@ Configure the backend before the first apply and run `terraform init`. If local 
 
 See [backend configuration](https://developer.hashicorp.com/terraform/language/backend), [state locking](https://developer.hashicorp.com/terraform/language/state/locking), and [sensitive data in state](https://developer.hashicorp.com/terraform/language/state/sensitive-data).
 
+### Operational Contact Labels
+
+The `directory_contacts` and `subaccount_contacts` inputs identify the people or teams responsible for an account. Maintaining these labels through Terraform makes contact changes repeatable and reviewable, including removing outdated contacts without deleting the directory or subaccount.
+
+- Use approved business contact addresses and prefer shared team addresses where suitable. Labels are account metadata visible according to SAP BTP permissions; only include information appropriate for that audience.
+- Keep the contact lists current. To replace or remove an address, update the corresponding input, review the Terraform plan, and apply the change. Editing the input alone does not update BTP.
+- Contact labels also persist in Terraform state. Apply the state protection guidance above and your organization's retention and deletion policy to input files, saved plans, state versions, backups, and any repository or log history containing contacts. Updating a label does not erase historical copies.
+- Use reviewed configuration changes and deployment records for traceability. These do not capture every manual BTP change; configure and verify the relevant BTP and backend audit controls according to your organization's requirements.
+
 ## Provider Dependency Integrity
 
 The runnable configurations in `basic-setup/directory-setup` and `basic-setup/subaccount-setup` include committed `.terraform.lock.hcl` files. Keep these files when copying a sample: they select exact provider versions and record package checksums for all providers used by the configuration, including those required by child modules. Normal initialization reuses these selections; version constraints alone do not provide checksum protection.

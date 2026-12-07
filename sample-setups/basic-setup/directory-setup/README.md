@@ -17,6 +17,8 @@ To create the directories, we use a map of objects that define the business data
 - directory_contacts (`list(string)`): The list of email addresses representing the directory contacts
 - region (`string`): The geographical region of the directory, for example, EMEA
 
+For contact visibility, updates, removal, and retention, see [Operational Contact Labels](../../README.md#operational-contact-labels).
+
 This is input data is reflected by the variables defined in the [variables.tf](./variables.tf) file.
 
 The directories are provisioned with the [main.tf](./main.tf) file, which delegates to the module [base-directory-setup](../../modules/base-directory-setup/README.md). This module combines the corresponding module containing the naming and labeling conventions for a directory, and calls the Terraform resource [btp_directory](https://registry.terraform.io/providers/SAP/btp/latest/docs/resources/directory).
