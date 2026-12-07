@@ -5,6 +5,7 @@ autocompletion
 APIs
 backend
 Backend
+backend's
 breakpoint
 BTP
 btp
@@ -64,6 +65,7 @@ onboarding
 OpenSSF
 OpenTofu
 PEM
+plaintext
 Pre
 pre
 PowerShell
@@ -71,6 +73,7 @@ powershell
 README
 readme
 reusable
+reviewable
 runnable
 runtime
 spf
